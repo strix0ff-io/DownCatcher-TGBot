@@ -2,8 +2,7 @@ import asyncio
 import uvicorn
 
 from fastapi import (
-    FastAPI,
-    BackgroundTasks
+    FastAPI
 )
 
 from api.routers.services import ( 
@@ -36,4 +35,4 @@ app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None
 app.include_router(router)
 
 if __name__ == '__main__':
-    uvicorn.run(app, host='0.0.0.0', port=PORT)
+    uvicorn.run(app, host='0.0.0.0', port=int(PORT))

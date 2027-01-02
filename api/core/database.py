@@ -27,7 +27,7 @@ class Service(Base):
     address: Mapped[str] = mapped_column()
     name: Mapped[str] = mapped_column()
 
-engine = create_async_engine(url=f'sqlite+aiosqlite:///{DBNAME}.db')
+engine = create_async_engine(url=f'sqlite+aiosqlite:///data/{DBNAME}.db')
 async_session = async_sessionmaker(engine, expire_on_commit=False)
 
 async def init_database():

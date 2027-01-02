@@ -5,6 +5,10 @@ from aiogram import (
     Dispatcher
 )
 
+from aiogram.fsm.storage.memory import (
+    SimpleEventIsolation
+)
+
 from bot.config import (
     BOTTOKEN
 )
@@ -17,7 +21,7 @@ from bot.routers.handlers import (
     router
 )
 
-dp = Dispatcher()
+dp = Dispatcher(events_isolation=SimpleEventIsolation())
 
 dp.include_router(router)
 

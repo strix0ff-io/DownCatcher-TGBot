@@ -1,0 +1,6 @@
+*
+!api
+!bot
+!sh
+!requirements.txt
+**/__pycache__
